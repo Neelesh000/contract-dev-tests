@@ -83,7 +83,7 @@ contract StakingPool {
         emit Staked(msg.sender, amount);
     }
 
-    function withdraw(uint256 amount) external updateReward(msg.sender) {
+    function withdraw(uint256 amount) public updateReward(msg.sender) {
         if (amount == 0) revert ZeroAmount();
         if (stakedBalance[msg.sender] < amount) revert InsufficientStake();
         totalStaked -= amount;
@@ -92,7 +92,7 @@ contract StakingPool {
         emit Withdrawn(msg.sender, amount);
     }
 
-    function claimReward() external updateReward(msg.sender) {
+    function claimReward() public updateReward(msg.sender) {
         uint256 reward = rewards[msg.sender];
         if (reward > 0) {
             rewards[msg.sender] = 0;

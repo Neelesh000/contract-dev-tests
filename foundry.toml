@@ -9,3 +9,6 @@ optimizer_runs = 200
 
 [profile.default.fuzz]
 runs = 1000
+
+[rpc_endpoints]
+stagnant = "${STAGENET_RPC_URL}"
